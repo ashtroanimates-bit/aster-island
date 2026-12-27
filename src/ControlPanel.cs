@@ -8,7 +8,7 @@ using System.Windows.Markup;
 using System.Windows.Media;
 using Microsoft.Win32;
 
-namespace Ashtro;
+namespace Aster;
 
 sealed class ControlPanel : Window
 {
@@ -51,7 +51,7 @@ sealed class ControlPanel : Window
     public ControlPanel(Settings s, Action applyAll, Action exit)
     {
         cfg = s; apply = applyAll; quit = exit;
-        Title = "Ashtro Desktop";
+        Title = "Aster Island";
         Icon = Brand.Logo;
         Width = 520; Height = Math.Min(760, SystemParameters.WorkArea.Height - 40);
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
@@ -76,10 +76,10 @@ sealed class ControlPanel : Window
         var page = new StackPanel { Margin = new Thickness(22, 10, 22, 22) };
         var header = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 6, 0, 6) };
         header.Children.Add(new Image { Source = Brand.Logo, Width = 38, Height = 38, Margin = new Thickness(0, 0, 10, 0) });
-        header.Children.Add(new TextBlock { Text = "Ashtro Desktop", FontSize = 26, FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center });
+        header.Children.Add(new TextBlock { Text = "Aster Island", FontSize = 26, FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center });
         page.Children.Add(header);
 
-        var island = Card(page, "ASHTRO ISLAND");
+        var island = Card(page, "ISLAND");
         Toggle(island, "Enable island", cfg.IslandEnabled, v => cfg.IslandEnabled = v);
         Toggle(island, "Require a longer hover in fullscreen games and video", cfg.HideOnFullscreen, v => cfg.HideOnFullscreen = v);
         Slide(island, "Size", 0.7, 1.6, 0.05, cfg.Scale, v => $"{v:P0}", v => cfg.Scale = v);
@@ -98,7 +98,7 @@ sealed class ControlPanel : Window
         island.Children.Add(apps);
 
         var wall = Card(page, "WALLPAPER");
-        Toggle(wall, "Use Ashtro wallpaper", cfg.WallEnabled, v => cfg.WallEnabled = v);
+        Toggle(wall, "Use Aster Island wallpaper", cfg.WallEnabled, v => cfg.WallEnabled = v);
         var choices = new WrapPanel { Margin = new Thickness(0, 6, 0, 0) };
         foreach (var w in Wallpapers.All)
         {
@@ -127,8 +127,8 @@ sealed class ControlPanel : Window
         {
             try { Settings.Startup = v; } catch (Exception e) { Settings.Log(e); }
         });
-        Note(sys, "Closing this window keeps Ashtro running in the system tray.");
-        Button(sys, "Exit Ashtro (restores your wallpaper)", quit).HorizontalAlignment = HorizontalAlignment.Left;
+        Note(sys, "Closing this window keeps Aster Island running in the system tray.");
+        Button(sys, "Exit Aster Island (restores your wallpaper)", quit).HorizontalAlignment = HorizontalAlignment.Left;
 
         var offset = (Content as ScrollViewer)?.VerticalOffset ?? 0;
         var scroll = new ScrollViewer { Content = page, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };

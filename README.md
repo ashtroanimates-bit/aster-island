@@ -1,11 +1,19 @@
 <p align="center">
-  <img src="src/Assets/Ashtro.png" width="112" alt="Ashtro Desktop logo">
+  <img src="src/Assets/Aster.png" width="112" alt="Aster Island logo">
 </p>
 
-<h1 align="center">Ashtro Desktop</h1>
+<h1 align="center">Aster Island</h1>
 <p align="center">A floating island for Windows 10 and 11 · C# · WPF</p>
 
-Ashtro puts the time, media controls, and your favorite apps at the top of the primary screen. The island stays visible on the desktop and slips out of the way when you switch to an app. Hover at the top edge to bring it back with a water-drop animation.
+Aster Island puts the time, media controls, and your favorite apps at the top of the primary screen. The island stays visible on the desktop and slips out of the way when you switch to an app. Hover at the top edge to bring it back with a water-drop animation.
+
+## Download
+
+**[Download Aster Island for Windows x64](https://github.com/ashtroanimates-bit/aster-island/releases/latest/download/AsterIsland.zip)**
+
+Extract the ZIP into a writable folder and run `AsterIsland.exe`. The portable build includes the .NET runtime. It supports Windows 10 version 2004 or later and Windows 11. The executable is unsigned.
+
+[All releases and checksums](https://github.com/ashtroanimates-bit/aster-island/releases) · [GitHub Packages](https://github.com/users/ashtroanimates-bit/packages?repo_name=aster-island)
 
 ## Using the island
 
@@ -17,7 +25,7 @@ Ashtro puts the time, media controls, and your favorite apps at the top of the p
 | Right-click the island | Open settings |
 | Right-click the tray icon | Toggle the island or wallpaper, open settings, or exit |
 
-Choose from Waves, Dunes, Night, and Lagoon, or use a local image. The wallpaper sits behind your desktop icons. Exiting Ashtro reveals your regular Windows wallpaper.
+Choose from Waves, Dunes, Night, and Lagoon, or use a local image. The wallpaper sits behind your desktop icons. Exiting Aster Island reveals your regular Windows wallpaper.
 
 ## Build and run
 
@@ -25,10 +33,10 @@ Use Windows 10 version 2004 or newer on x64 and the .NET 10 SDK with desktop dev
 
 ```powershell
 .\build.ps1
-.\app\AshtroDesktop.exe
+.\app\AsterIsland.exe
 ```
 
-To make a portable build that includes the .NET runtime, run `./release.ps1`. Extract `dist/AshtroDesktop.zip` into a writable folder and launch `AshtroDesktop.exe`. The executable is unsigned.
+To make a portable build that includes the .NET runtime, run `./release.ps1`. The `dist` folder contains the ZIP, the `Aster.Island` NuGet package, and SHA-256 checksums. The package carries the standalone executable under `tools/win-x64`.
 
 ## Checks
 
@@ -42,9 +50,9 @@ Run the checks in an interactive Windows desktop session. They cover icon loadin
 
 - Media details depend on the player supporting Windows media controls.
 - The island and wallpaper use the primary monitor. Wallpaper placement depends on Windows Explorer’s desktop window layout.
-- Settings and error logs stay in the `data` folder beside the executable, with `%APPDATA%\AshtroDesktop` as a fallback.
+- Settings and error logs stay in the `data` folder beside the executable, with `%APPDATA%\AsterIsland` as a fallback.
 - To remove the app, turn off **Start with Windows**, exit from the tray, and remove the extracted folder.
 
-[Logo PNG](src/Assets/Ashtro.png) · [Windows icon](src/Assets/Ashtro.ico)
+[Logo PNG](src/Assets/Aster.png) · [Windows icon](src/Assets/Aster.ico)
 
-Ashtro Desktop is an independent project and is not affiliated with Apple.
+Aster Island is an independent project and is not affiliated with Apple.

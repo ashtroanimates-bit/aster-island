@@ -9,7 +9,7 @@ using Windows.Storage.Streams;
 using Manager = Windows.Media.Control.GlobalSystemMediaTransportControlsSessionManager;
 using Session = Windows.Media.Control.GlobalSystemMediaTransportControlsSession;
 
-namespace Ashtro;
+namespace Aster;
 
 /// <summary>Event-driven view of the Windows "now playing" session (Spotify, browsers, etc.).</summary>
 sealed class Media

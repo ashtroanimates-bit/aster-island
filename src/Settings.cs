@@ -4,7 +4,7 @@ using System.IO;
 using System.Text.Json;
 using Microsoft.Win32;
 
-namespace Ashtro;
+namespace Aster;
 
 public class LaunchItem { public string Name { get; set; } public string Path { get; set; } }
 
@@ -35,7 +35,7 @@ public class Settings
         }
         catch
         {
-            return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "AshtroDesktop");
+            return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "AsterIsland");
         }
     }
 
@@ -77,12 +77,12 @@ public class Settings
 
     public static bool Startup
     {
-        get { using var k = Registry.CurrentUser.OpenSubKey(RunKey); return k?.GetValue("AshtroDesktop") != null; }
+        get { using var k = Registry.CurrentUser.OpenSubKey(RunKey); return k?.GetValue("AsterIsland") != null; }
         set
         {
             using var k = Registry.CurrentUser.CreateSubKey(RunKey);
-            if (value) k.SetValue("AshtroDesktop", $"\"{Environment.ProcessPath}\" --background");
-            else k.DeleteValue("AshtroDesktop", false);
+            if (value) k.SetValue("AsterIsland", $"\"{Environment.ProcessPath}\" --background");
+            else k.DeleteValue("AsterIsland", false);
         }
     }
 }

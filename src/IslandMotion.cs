@@ -3,7 +3,7 @@ using System.Windows;
 using System.Windows.Media;
 using System.Windows.Shapes;
 
-namespace Ashtro;
+namespace Aster;
 
 enum IslandMode { Hidden, Compact, Expanded }
 

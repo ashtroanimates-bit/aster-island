@@ -3,12 +3,12 @@ using System.Drawing;
 using System.IO;
 using System.Windows.Media.Imaging;
 
-namespace Ashtro;
+namespace Aster;
 
 static class Brand
 {
-    static Stream OpenIcon() => typeof(Brand).Assembly.GetManifestResourceStream("Ashtro.ico")
-        ?? throw new InvalidOperationException("Missing Ashtro.ico resource");
+    static Stream OpenIcon() => typeof(Brand).Assembly.GetManifestResourceStream("Aster.ico")
+        ?? throw new InvalidOperationException("Missing Aster.ico resource");
 
     public static Icon TrayIcon()
     {

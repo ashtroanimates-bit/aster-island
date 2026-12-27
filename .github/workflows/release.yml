@@ -1,0 +1,54 @@
+name: Publish Windows release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  publish:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build portable ZIP, NuGet package and checksums
+        shell: pwsh
+        run: ./release.ps1
+      - name: Check the packaged executable
+        shell: pwsh
+        run: |
+          Expand-Archive -LiteralPath dist/AsterIsland.zip -DestinationPath dist/verify
+          $app = Start-Process -FilePath dist/verify/AsterIsland.exe -WorkingDirectory $PWD -ArgumentList '--render previews' -Wait -PassThru -WindowStyle Hidden
+          if ($app.ExitCode -ne 0 -or !(Test-Path previews/island_Expanded_True.png)) {
+            throw 'Packaged app did not render the island'
+          }
+      - name: Publish GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          $package = (Get-Item dist/Aster.Island.*.nupkg).FullName
+          gh release view $tag --repo $env:GITHUB_REPOSITORY 2>$null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $tag dist/AsterIsland.zip $package dist/SHA256SUMS.txt --verify-tag --repo $env:GITHUB_REPOSITORY --title "Aster Island $tag" --notes-file packaging/RELEASE.md
+          }
+          if ($LASTEXITCODE) { throw 'GitHub release failed' }
+      - name: Publish GitHub Packages
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NuGetPackageSourceCredentials_github: Username=${{ github.actor }};Password=${{ github.token }}
+        run: |
+          dotnet nuget add source "https://nuget.pkg.github.com/$env:GITHUB_REPOSITORY_OWNER/index.json" --name github
+          if ($LASTEXITCODE) { throw 'NuGet source configuration failed' }
+          $package = Get-Item dist/Aster.Island.*.nupkg
+          dotnet nuget push $package.FullName --source github --api-key $env:GH_TOKEN --skip-duplicate

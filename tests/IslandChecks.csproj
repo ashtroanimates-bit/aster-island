@@ -4,10 +4,10 @@
     <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
     <UseWPF>true</UseWPF>
     <UseWindowsForms>true</UseWindowsForms>
-    <StartupObject>Ashtro.IslandChecks</StartupObject>
+    <StartupObject>Aster.IslandChecks</StartupObject>
   </PropertyGroup>
   <ItemGroup>
-    <EmbeddedResource Include="../src/Assets/Ashtro.ico" LogicalName="Ashtro.ico" />
+    <EmbeddedResource Include="../src/Assets/Aster.ico" LogicalName="Aster.ico" />
     <Compile Include="../src/*.cs" />
   </ItemGroup>
 </Project>

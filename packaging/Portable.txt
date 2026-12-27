@@ -1,0 +1,10 @@
+Aster Island for Windows x64
+
+Extract the ZIP to a writable folder and run AsterIsland.exe.
+The .NET runtime is included. The executable is unsigned.
+
+Hover at the top center of your screen to expand the island.
+Right-click the island for settings. Hold Ctrl and drag to move it.
+To quit, right-click the Aster Island tray icon and choose Exit.
+
+https://github.com/ashtroanimates-bit/aster-island

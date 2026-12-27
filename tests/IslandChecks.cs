@@ -6,10 +6,10 @@ using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
-using static Ashtro.IslandMode;
-using Pose = Ashtro.Island.IslandPose;
+using static Aster.IslandMode;
+using Pose = Aster.Island.IslandPose;
 
-namespace Ashtro;
+namespace Aster;
 
 sealed partial class Island
 {

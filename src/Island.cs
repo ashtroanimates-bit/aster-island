@@ -12,7 +12,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using System.Windows.Threading;
 
-namespace Ashtro;
+namespace Aster;
 
 /// <summary>Floating pill. The window has a fixed size; transparent pixels are click-through.</summary>
 sealed partial class Island : Window
@@ -53,7 +53,7 @@ sealed partial class Island : Window
         Topmost = true;
         FontFamily = new FontFamily("Segoe UI Variable Display, Segoe UI");
         Foreground = Brushes.White;
-        Title = "Ashtro Island";
+        Title = "Aster Island";
 
         compact = BuildCompact();
         expanded = BuildExpanded();

@@ -6,7 +6,7 @@ using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
-namespace Ashtro;
+namespace Aster;
 
 /// <summary>Original abstract wallpapers, drawn once at screen resolution. No bundled or third-party images.</summary>
 static class Wallpapers
@@ -99,12 +99,12 @@ sealed class WallWindow
         var origin = new Native.POINT { X = bounds.X, Y = bounds.Y };
         Native.ScreenToClient(parent, ref origin);
         // WPF strips WS_EX_LAYERED from its own windows, so a plain layered child hosts it (required on 24H2+).
-        host = Native.CreateWindowEx(0x80000 | 0x80 | 0x08000000, "Static", "Ashtro Sky Host", 0x40000000 | 0x10000000 | 0x02000000,
+        host = Native.CreateWindowEx(0x80000 | 0x80 | 0x08000000, "Static", "Aster Sky Host", 0x40000000 | 0x10000000 | 0x02000000,
             origin.X, origin.Y, bounds.Width, bounds.Height, parent, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero);
         if (host == IntPtr.Zero) return;
         Native.SetLayeredWindowAttributes(host, 0, 255, 2);
         Native.SetWindowPos(host, after == IntPtr.Zero ? new IntPtr(1) : after, origin.X, origin.Y, bounds.Width, bounds.Height, 0x10);
-        source = new HwndSource(new HwndSourceParameters("Ashtro Wall")
+        source = new HwndSource(new HwndSourceParameters("Aster Wall")
         {
             ParentWindow = host,
             WindowStyle = 0x40000000 | 0x10000000, // child, visible

@@ -6,14 +6,17 @@
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>disable</ImplicitUsings>
     <Nullable>disable</Nullable>
-    <ApplicationIcon>Assets\Ashtro.ico</ApplicationIcon>
-    <AssemblyName>AshtroDesktop</AssemblyName>
-    <RootNamespace>Ashtro</RootNamespace>
+    <ApplicationIcon>Assets\Aster.ico</ApplicationIcon>
+    <Product>Aster Island</Product>
+    <Title>Aster Island</Title>
+    <Description>A floating desktop island for Windows</Description>
+    <AssemblyName>AsterIsland</AssemblyName>
+    <RootNamespace>Aster</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
     <Version>1.0.0</Version>
   </PropertyGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Assets\Ashtro.ico" LogicalName="Ashtro.ico" />
+    <EmbeddedResource Include="Assets\Aster.ico" LogicalName="Aster.ico" />
   </ItemGroup>
 </Project>

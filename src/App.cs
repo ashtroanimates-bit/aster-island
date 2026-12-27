@@ -9,11 +9,11 @@ using System.Windows.Threading;
 using Forms = System.Windows.Forms;
 
 
-namespace Ashtro;
+namespace Aster;
 
 sealed class App : Application
 {
-    const string Id = "AshtroDesktop.Instance";
+    const string Id = "AsterIsland.Instance";
     Settings cfg;
     Island island;
     WallWindow wall;
@@ -87,13 +87,13 @@ sealed class App : Application
     {
         var menu = new Forms.ContextMenuStrip();
         menu.Items.Add("Open control panel", null, (_, _) => ShowPanel());
-        islandItem = new Forms.ToolStripMenuItem("Ashtro Island", null, (_, _) => { cfg.IslandEnabled = !cfg.IslandEnabled; Changed(); });
-        wallItem = new Forms.ToolStripMenuItem("Ashtro Wallpaper", null, (_, _) => { cfg.WallEnabled = !cfg.WallEnabled; Changed(); });
+        islandItem = new Forms.ToolStripMenuItem("Aster Island", null, (_, _) => { cfg.IslandEnabled = !cfg.IslandEnabled; Changed(); });
+        wallItem = new Forms.ToolStripMenuItem("Wallpaper", null, (_, _) => { cfg.WallEnabled = !cfg.WallEnabled; Changed(); });
         menu.Items.Add(islandItem);
         menu.Items.Add(wallItem);
         menu.Items.Add(new Forms.ToolStripSeparator());
         menu.Items.Add("Exit", null, (_, _) => Quit());
-        tray = new Forms.NotifyIcon { Icon = Brand.TrayIcon(), Text = "Ashtro Desktop", Visible = true, ContextMenuStrip = menu };
+        tray = new Forms.NotifyIcon { Icon = Brand.TrayIcon(), Text = "Aster Island", Visible = true, ContextMenuStrip = menu };
         tray.DoubleClick += (_, _) => ShowPanel();
     }
 
