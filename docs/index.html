@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aster Island – Dynamic Island for Windows 10 and 11</title>
+<meta name="description" content="Download Aster Island, a free Dynamic Island-style widget for Windows 10 and 11. Control music, launch apps and check CPU, GPU and RAM in a floating desktop panel.">
+<link rel="canonical" href="https://ashtroanimates-bit.github.io/aster-island/">
+<link rel="icon" href="aster.png" type="image/png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aster Island for Windows">
+<meta property="og:description" content="A floating desktop island for media, shortcuts and system stats. Download the portable Windows app.">
+<meta property="og:url" content="https://ashtroanimates-bit.github.io/aster-island/">
+<meta property="og:image" content="https://ashtroanimates-bit.github.io/aster-island/aster.png">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Aster Island","url":"https://ashtroanimates-bit.github.io/aster-island/","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"1.0.0","image":"https://ashtroanimates-bit.github.io/aster-island/aster.png","downloadUrl":"https://github.com/ashtroanimates-bit/aster-island/releases/latest/download/AsterIsland.zip","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<script defer src="preview.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><img src="aster.png" width="40" height="40" alt="">Aster Island</a>
+  <nav aria-label="Main">
+    <a href="#guide">Setup</a><a href="#faq">FAQ</a>
+    <a href="https://github.com/ashtroanimates-bit/aster-island">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <div class="intro">
+      <a class="version" href="https://github.com/ashtroanimates-bit/aster-island/releases/tag/v1.0.0">Version 1.0.0 <span>Release notes ↗</span></a>
+      <h1>Aster Island<br><span>for Windows</span></h1>
+      <p>A Dynamic Island-style widget for your desktop. Hover to control music, launch apps, and check CPU, GPU, and RAM usage.</p>
+      <a class="download" href="https://github.com/ashtroanimates-bit/aster-island/releases/latest/download/AsterIsland.zip"><svg viewBox="0 0 22 22" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M1 1h9v9H1zM12 1h9v9h-9zM1 12h9v9H1zM12 12h9v9h-9z"/></svg>Download for Windows</a>
+      <small>Free · Windows 10 &amp; 11 · x64 · 73 MB ZIP</small>
+    </div>
+    <figure>
+      <div class="desktop" id="desktop">
+        <img class="wall" id="wall" src="waves.png" alt="Waves desktop wallpaper" fetchpriority="high">
+        <button class="island" id="island" type="button" aria-expanded="true" aria-label="Toggle compact and expanded island preview">
+          <span class="compact"><img src="aster.png" alt="" width="22" height="22"><b class="clock">10:12</b><span class="date">Mon 12</span></span>
+          <span class="expanded">
+            <span class="when"><span class="clock">10:12</span> · <span class="date">Mon 12</span></span>
+            <span class="track"><img src="night.png" alt="" width="48" height="48"><span><strong>Midnight Bloom</strong><span>Aster Radio</span></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span>
+            <span class="progress">1:12<span></span>−2:31</span>
+            <svg class="controls" width="146" height="22" fill="currentColor" viewBox="0 0 146 22" aria-hidden="true"><path d="M0 1h3v20H0zM4 11L19 1v20zM66 1h5v20h-5zM75 1h5v20h-5zM146 1h-3v20h3zM142 11L127 1v20z"/></svg>
+            <span class="meters"><span>CPU <b>18</b></span><span>GPU <b>32</b></span><span>RAM <b>54</b></span></span>
+          </span>
+        </button>
+        <span class="hint" id="hint">Click the island to collapse</span>
+      </div>
+      <figcaption>
+        <span>Preview wallpaper</span>
+        <span class="swatches" role="group" aria-label="Choose a wallpaper preview">
+          <button title="Waves" aria-pressed="true"><img src="waves.png" alt="Waves"></button>
+          <button title="Dunes" aria-pressed="false"><img src="dunes.png" alt="Dunes"></button>
+          <button title="Lagoon" aria-pressed="false"><img src="lagoon.png" alt="Lagoon"></button>
+          <button title="Night" aria-pressed="false"><img src="night.png" alt="Night"></button>
+        </span>
+      </figcaption>
+    </figure>
+  </section>
+  <section class="info" id="guide">
+    <h2>Getting started</h2>
+    <ol>
+      <li><h3>Unzip and run</h3>Extract the ZIP to a writable folder and open <strong>AsterIsland.exe</strong>. The .NET runtime is included.</li>
+      <li><h3>Hover at the top</h3>On the desktop, hover over the clock. Inside an app, move to the top center of your screen to bring the island down.</li>
+      <li><h3>Make it yours</h3>Hold Ctrl and drag to move the island. Right-click it to choose a wallpaper, set up shortcuts, or start with Windows.</li>
+    </ol>
+  </section>
+  <section class="info" id="faq">
+    <h2>Common questions</h2>
+    <div>
+      <details><summary>Which versions of Windows work?</summary><p>Aster Island runs on 64-bit x86 PCs with Windows 10 version 2004 or newer, including Windows 11. The island and wallpaper use the primary monitor.</p></details>
+      <details><summary>Where does the download come from?</summary><p>The download comes from the project's public <a href="https://github.com/ashtroanimates-bit/aster-island/releases/latest">GitHub release</a>. The app is unsigned. You can find SHA-256 checksums with the release and review the <a href="https://github.com/ashtroanimates-bit/aster-island">source code</a>.</p></details>
+      <details><summary>Which media players work?</summary><p>Players that share playback information through Windows media controls can show their track, artwork, and playback controls. The preview above uses sample data.</p></details>
+      <details><summary>How do I exit or remove Aster Island?</summary><p>Right-click the Aster Island tray icon and choose Exit. Your usual wallpaper reappears. To remove the app, disable Start with Windows in settings first, exit, then remove the extracted folder.</p></details>
+    </div>
+  </section>
+</main>
+<footer><span>Aster Island for Windows</span><a href="https://github.com/ashtroanimates-bit/aster-island/issues">Report an issue ↗</a></footer>
+</body>
+</html>

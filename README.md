@@ -3,9 +3,11 @@
 </p>
 
 <h1 align="center">Aster Island</h1>
-<p align="center">A floating island for Windows 10 and 11 · C# · WPF</p>
+<p align="center">A Dynamic Island-style widget for Windows 10 and 11 · C# · WPF</p>
 
 Aster Island puts the time, media controls, and your favorite apps at the top of the primary screen. The island stays visible on the desktop and slips out of the way when you switch to an app. Hover at the top edge to bring it back with a water-drop animation.
+
+[Preview Aster Island and explore the four wallpapers](https://ashtroanimates-bit.github.io/aster-island/)
 
 ## Download
 
