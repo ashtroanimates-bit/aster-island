@@ -71,14 +71,15 @@ static class IslandChecks
         Console.WriteLine("PASS animation paths and interruptions");
 
         var app = new Application();
-        var foreground = Native.GetForegroundWindow();
         var cfg = Settings.Load();
         cfg.OffsetY = 2;
         var window = new Island(cfg);
+        bool activated = false;
+        window.Activated += (_, _) => activated = true;
         window.Show();
         var hwnd = new WindowInteropHelper(window).Handle;
         window.Dispatcher.Invoke(() => {}, DispatcherPriority.Loaded);
-        Check(foreground == Native.GetForegroundWindow(), "overlay does not steal focus");
+        Check(!activated && Native.GetForegroundWindow() != hwnd, "overlay does not steal focus");
         foreach (var scale in new[] { 0.7, 1.6, 1.0 })
         {
             cfg.Scale = scale;
