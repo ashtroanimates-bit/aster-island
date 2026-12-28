@@ -7,7 +7,9 @@
 
 Aster Island puts the time, media controls, and your favorite apps at the top of the primary screen. The island stays visible on the desktop and slips out of the way when you switch to an app. Hover at the top edge to bring it back with a water-drop animation.
 
-[Preview Aster Island and explore the four wallpapers](https://ashtroanimates-bit.github.io/aster-island/)
+[![Aster Island for Windows showing its music controls, app shortcuts and system meters](docs/share.png)](https://ashtroanimates-bit.github.io/aster-island/)
+
+[Watch the 13-second demo](https://ashtroanimates-bit.github.io/aster-island/demo.mp4) · [Try all four wallpapers in the interactive preview](https://ashtroanimates-bit.github.io/aster-island/)
 
 ## Download
 

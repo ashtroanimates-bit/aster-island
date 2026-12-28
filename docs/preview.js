@@ -31,3 +31,28 @@ function updateClock() {
 }
 updateClock();
 setInterval(updateClock, 15000);
+
+const demo = document.querySelector('#demo');
+const player = demo.querySelector('video');
+document.querySelector('#watch').addEventListener('click', event => {
+  if (!demo.showModal) return;
+  event.preventDefault();
+  demo.showModal();
+  player.play().catch(() => {});
+});
+demo.querySelector('button').addEventListener('click', () => demo.close());
+demo.addEventListener('close', () => {
+  player.pause();
+  player.currentTime = 0;
+});
+const share = document.querySelector('#share');
+const url = document.querySelector('link[rel=canonical]').href;
+share.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(url);
+    share.textContent = 'Link copied';
+    setTimeout(() => { share.textContent = 'Copy link'; }, 2200);
+  } catch {
+    window.prompt('Copy this link to share Aster Island', url);
+  }
+});
